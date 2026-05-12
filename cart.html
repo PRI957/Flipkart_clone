@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Cart – FlipCart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="light-mode">
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo" onclick="window.location.href='index.html'">
+        <span class="logo-flip">Flip</span><span class="logo-mart">Cart</span>
+        <small>Explore <span>Plus</span></small>
+      </div>
+    </div>
+    <div class="nav-center">
+      <h2 style="color:#fff; font-size:1.1rem;">My Shopping Cart</h2>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="toggleDark()" title="Dark Mode"><i class="fa fa-moon"></i></button>
+      <a href="index.html" class="nav-btn login-btn"><i class="fa fa-arrow-left"></i> Continue Shopping</a>
+    </div>
+  </nav>
+
+  <!-- CART PAGE -->
+  <div class="cart-page">
+
+    <!-- EMPTY CART -->
+    <div class="empty-cart" id="emptyCart" style="display:none;">
+      <div class="empty-cart-icon">🛒</div>
+      <h2>Your cart is empty!</h2>
+      <p>Add items to it now.</p>
+      <a href="index.html" class="btn-shop">Shop Now</a>
+    </div>
+
+    <!-- CART CONTENT -->
+    <div class="cart-content" id="cartContent">
+      <div class="cart-items-section">
+        <div class="cart-header-row">
+          <h3 id="cartItemCount">0 Items in Cart</h3>
+          <button class="clear-cart-btn" onclick="clearCart()"><i class="fa fa-trash"></i> Clear Cart</button>
+        </div>
+        <div id="cartItemsList">
+          <!-- Rendered by cart.js -->
+        </div>
+      </div>
+
+      <!-- PRICE DETAILS SIDEBAR -->
+      <div class="price-details">
+        <h3>PRICE DETAILS</h3>
+        <div class="price-row">
+          <span id="priceLabel">Price (0 items)</span>
+          <span id="totalMRP">₹0</span>
+        </div>
+        <div class="price-row discount-row">
+          <span>Discount</span>
+          <span id="totalDiscount" class="green">-₹0</span>
+        </div>
+        <div class="price-row">
+          <span>Delivery Charges</span>
+          <span id="deliveryCharge" class="green">FREE</span>
+        </div>
+        <div class="price-row">
+          <span>Platform Fee</span>
+          <span>₹3</span>
+        </div>
+        <div class="price-divider"></div>
+        <div class="price-row total-row">
+          <span>Total Amount</span>
+          <span id="grandTotal">₹3</span>
+        </div>
+        <div class="price-divider"></div>
+        <p class="savings-text" id="savingsText"></p>
+        <button class="place-order-btn" onclick="placeOrder()">PLACE ORDER <i class="fa fa-arrow-right"></i></button>
+        <div class="secure-badge"><i class="fa fa-lock"></i> Safe and Secure Payments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER SIMPLE -->
+  <div class="footer-simple">
+    <p>© 2025 FlipMart — Crafted with ❤️ for learning</p>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

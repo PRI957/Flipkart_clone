@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlipKart – India's Best Online Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="light-mode">
+
+  <!-- LOADING SPINNER -->
+  <div id="loader" class="loader-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <div class="logo" onclick="window.location.reload()">
+        <span class="logo-flip">Flip</span><span class="logo-mart">Kart</span>
+        <small>Explore <span>Plus</span> <i class="fa fa-caret-down"></i></small>
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more" />
+        <button class="search-btn" onclick="handleSearch()"><i class="fa fa-search"></i></button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-btn" id="darkToggle" onclick="toggleDark()" title="Toggle Dark Mode">
+        <i class="fa fa-moon"></i>
+      </button>
+      <button class="nav-btn login-btn"><i class="fa fa-user"></i> Login</button>
+      <a href="cart.html" class="nav-btn cart-btn">
+        <i class="fa fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+        Cart
+      </a>
+    </div>
+
+    <button class="hamburger" id="hamburger" onclick="toggleMobileSearch()">
+      <i class="fa fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- MOBILE SEARCH -->
+  <div class="mobile-search" id="mobileSearch">
+    <input type="text" id="mobileSearchInput" placeholder="Search products..." />
+    <button onclick="handleMobileSearch()"><i class="fa fa-search"></i></button>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories-wrapper">
+    <div class="categories" id="categories">
+      <div class="category-item active" onclick="filterCategory('All')">
+        <div class="cat-icon"><i class="fa fa-th-large"></i></div>
+        <span>All</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Mobiles')">
+        <div class="cat-icon"><i class="fa fa-mobile-alt"></i></div>
+        <span>Mobiles</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Electronics')">
+        <div class="cat-icon"><i class="fa fa-laptop"></i></div>
+        <span>Electronics</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Fashion')">
+        <div class="cat-icon"><i class="fa fa-tshirt"></i></div>
+        <span>Fashion</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Appliances')">
+        <div class="cat-icon"><i class="fa fa-blender"></i></div>
+        <span>Appliances</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Sports')">
+        <div class="cat-icon"><i class="fa fa-running"></i></div>
+        <span>Sports</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Books')">
+        <div class="cat-icon"><i class="fa fa-book"></i></div>
+        <span>Books</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Furniture')">
+        <div class="cat-icon"><i class="fa fa-couch"></i></div>
+        <span>Furniture</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Toys')">
+        <div class="cat-icon"><i class="fa fa-puzzle-piece"></i></div>
+        <span>Toys</span>
+      </div>
+      <div class="category-item" onclick="filterCategory('Grocery')">
+        <div class="cat-icon"><i class="fa fa-shopping-basket"></i></div>
+        <span>Grocery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO BANNER SLIDER -->
+  <section class="hero-slider">
+    <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fa fa-chevron-left"></i></button>
+    <div class="slides-container" id="slidesContainer">
+      <div class="slide" style="background: linear-gradient(135deg, #2874f0 0%, #0a4ab8 100%);">
+        <div class="slide-content">
+          <h2>Big Billion Days 🎉</h2>
+          <p>Up to 80% off on Electronics</p>
+          <button class="slide-cta" onclick="filterCategory('Electronics')">Shop Now</button>
+        </div>
+        <div class="slide-emoji">📱</div>
+      </div>
+      <div class="slide" style="background: linear-gradient(135deg, #ff6f00 0%, #e65c00 100%);">
+        <div class="slide-content">
+          <h2>Fashion Sale 👗</h2>
+          <p>Trendy styles starting ₹199</p>
+          <button class="slide-cta" onclick="filterCategory('Fashion')">Explore</button>
+        </div>
+        <div class="slide-emoji">👗</div>
+      </div>
+      <div class="slide" style="background: linear-gradient(135deg, #00897b 0%, #004d40 100%);">
+        <div class="slide-content">
+          <h2>Super Value Days 🛒</h2>
+          <p>Groceries & Daily needs at best prices</p>
+          <button class="slide-cta" onclick="filterCategory('Grocery')">Buy Now</button>
+        </div>
+        <div class="slide-emoji">🛒</div>
+      </div>
+      <div class="slide" style="background: linear-gradient(135deg, #6a1b9a 0%, #38006b 100%);">
+        <div class="slide-content">
+          <h2>Sports Festival 🏅</h2>
+          <p>Gear up with top brands</p>
+          <button class="slide-cta" onclick="filterCategory('Sports')">Let's Go</button>
+        </div>
+        <div class="slide-emoji">🏅</div>
+      </div>
+    </div>
+    <button class="slider-btn next" onclick="changeSlide(1)"><i class="fa fa-chevron-right"></i></button>
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- SECTION TITLE -->
+    <div class="section-header" id="sectionHeader">
+      <h2 id="sectionTitle">🔥 All Products</h2>
+      <div class="sort-wrapper">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Relevance</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="products-grid" id="productsGrid">
+      <!-- Products rendered by JS -->
+    </div>
+
+    <!-- NO RESULTS -->
+    <div class="no-results" id="noResults" style="display:none;">
+      <i class="fa fa-search fa-3x"></i>
+      <h3>No products found</h3>
+      <p>Try a different search or category</p>
+      <button onclick="filterCategory('All')">View All Products</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>ABOUT</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About FlipMart</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Corporate Information</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HELP</h4>
+        <ul>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Cancellation & Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>POLICY</h4>
+        <ul>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Sitemap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SOCIAL</h4>
+        <ul>
+          <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+          <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+          <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-left">
+        <img src="https://img.icons8.com/color/48/000000/india.png" alt="India" width="20"/> Sold in India
+        &nbsp;|&nbsp;
+        <img src="https://img.icons8.com/external-flaticons-lineal-color-flat-icons/48/000000/external-cash-payment-flaticons-lineal-color-flat-icons.png" alt="Pay" width="20"/> 100% Original Products
+        &nbsp;|&nbsp;
+        <img src="https://img.icons8.com/color/48/000000/return.png" alt="Return" width="20"/> 7-Day Easy Returns
+      </div>
+      <p class="footer-copy">© 2025 FlipMart — Crafted with ❤️ for learning</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
